@@ -5,7 +5,6 @@
 package gorp
 
 import (
-	"fmt"
 	"reflect"
 )
 
@@ -13,100 +12,67 @@ type SqliteDialect struct {
 	suffix string
 }
 
-func (d SqliteDialect) QuerySuffix() string { return ";" }
+func (d SqliteDialect) QuerySuffix() string { _ = "STUB: not implemented"; return "" }
 
 func (d SqliteDialect) ToSqlType(val reflect.Type, maxsize int, isAutoIncr bool) string {
-	switch val.Kind() {
-	case reflect.Ptr:
-		return d.ToSqlType(val.Elem(), maxsize, isAutoIncr)
-	case reflect.Bool:
-		return "integer"
-	case reflect.Int, reflect.Int8, reflect.Int16, reflect.Int32, reflect.Int64, reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
-		return "integer"
-	case reflect.Float64, reflect.Float32:
-		return "real"
-	case reflect.Slice:
-		if val.Elem().Kind() == reflect.Uint8 {
-			return "blob"
-		}
-	}
-
-	switch val.Name() {
-	case "NullInt64":
-		return "integer"
-	case "NullFloat64":
-		return "real"
-	case "NullBool":
-		return "integer"
-	case "Time":
-		return "datetime"
-	}
-
-	if maxsize < 1 {
-		maxsize = 255
-	}
-	return fmt.Sprintf("varchar(%d)", maxsize)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 // Returns autoincrement
-func (d SqliteDialect) AutoIncrStr() string {
-	return "autoincrement"
-}
+func (d SqliteDialect) AutoIncrStr() string { _ = "STUB: not implemented"; return "" }
 
-func (d SqliteDialect) AutoIncrBindValue() string {
-	return "null"
-}
+func (d SqliteDialect) AutoIncrBindValue() string { _ = "STUB: not implemented"; return "" }
 
 func (d SqliteDialect) AutoIncrInsertSuffix(col *ColumnMap) string {
+	_ = "STUB: not implemented"
+
+	// Returns suffix
 	return ""
 }
 
-// Returns suffix
-func (d SqliteDialect) CreateTableSuffix() string {
-	return d.suffix
-}
+func (d SqliteDialect) CreateTableSuffix() string { _ = "STUB: not implemented"; return "" }
 
-func (d SqliteDialect) CreateIndexSuffix() string {
-	return ""
-}
+func (d SqliteDialect) CreateIndexSuffix() string { _ = "STUB: not implemented"; return "" }
 
 func (d SqliteDialect) DropIndexSuffix() string {
+	_ = "STUB: not implemented"
+
+	// With sqlite, there technically isn't a TRUNCATE statement,
+	// but a DELETE FROM uses a truncate optimization:
+	// http://www.sqlite.org/lang_delete.html
 	return ""
 }
 
-// With sqlite, there technically isn't a TRUNCATE statement,
-// but a DELETE FROM uses a truncate optimization:
-// http://www.sqlite.org/lang_delete.html
-func (d SqliteDialect) TruncateClause() string {
-	return "delete from"
-}
+func (d SqliteDialect) TruncateClause() string { _ = "STUB: not implemented"; return "" }
 
 // Returns "?"
-func (d SqliteDialect) BindVar(i int) string {
-	return "?"
-}
+func (d SqliteDialect) BindVar(i int) string { _ = "STUB: not implemented"; return "" }
 
 func (d SqliteDialect) InsertAutoIncr(exec SqlExecutor, insertSql string, params ...interface{}) (int64, error) {
-	return standardInsertAutoIncr(exec, insertSql, params...)
+	_ = "STUB: not implemented"
+	return 0, nil
 }
 
-func (d SqliteDialect) QuoteField(f string) string {
-	return `"` + f + `"`
-}
+func (d SqliteDialect) QuoteField(f string) string { _ = "STUB: not implemented"; return "" }
 
 // sqlite does not have schemas like PostgreSQL does, so just escape it like normal
 func (d SqliteDialect) QuotedTableForQuery(schema string, table string) string {
-	return d.QuoteField(table)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (d SqliteDialect) IfSchemaNotExists(command, schema string) string {
-	return fmt.Sprintf("%s if not exists", command)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (d SqliteDialect) IfTableExists(command, schema, table string) string {
-	return fmt.Sprintf("%s if exists", command)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (d SqliteDialect) IfTableNotExists(command, schema, table string) string {
-	return fmt.Sprintf("%s if not exists", command)
+	_ = "STUB: not implemented"
+	return ""
 }

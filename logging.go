@@ -4,8 +4,6 @@
 
 package gorp
 
-import "fmt"
-
 // GorpLogger is a deprecated alias of Logger.
 type GorpLogger = Logger
 
@@ -26,17 +24,7 @@ type Logger interface {
 // Note that the base log.Logger type satisfies Logger, but adapters can
 // easily be written for other logging packages (e.g., the golang-sanctioned
 // glog framework).
-func (m *DbMap) TraceOn(prefix string, logger Logger) {
-	m.logger = logger
-	if prefix == "" {
-		m.logPrefix = prefix
-	} else {
-		m.logPrefix = fmt.Sprintf("%s ", prefix)
-	}
-}
+func (m *DbMap) TraceOn(prefix string, logger Logger) { _ = "STUB: not implemented"; return }
 
 // TraceOff turns off tracing. It is idempotent.
-func (m *DbMap) TraceOff() {
-	m.logger = nil
-	m.logPrefix = ""
-}
+func (m *DbMap) TraceOff() { _ = "STUB: not implemented"; return }

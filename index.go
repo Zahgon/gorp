@@ -29,21 +29,11 @@ type IndexMap struct {
 // Rename allows you to specify the index name in the table
 //
 // Example:  table.IndMap("customer_test_idx").Rename("customer_idx")
-//
-func (idx *IndexMap) Rename(indname string) *IndexMap {
-	idx.IndexName = indname
-	return idx
-}
+func (idx *IndexMap) Rename(indname string) *IndexMap { _ = "STUB: not implemented"; return nil }
 
 // SetUnique adds "unique" to the create index statements for this
 // index, if b is true.
-func (idx *IndexMap) SetUnique(b bool) *IndexMap {
-	idx.Unique = b
-	return idx
-}
+func (idx *IndexMap) SetUnique(b bool) *IndexMap { _ = "STUB: not implemented"; return nil }
 
 // SetIndexType specifies the index type supported by chousen SQL Dialect
-func (idx *IndexMap) SetIndexType(indtype string) *IndexMap {
-	idx.IndexType = indtype
-	return idx
-}
+func (idx *IndexMap) SetIndexType(indtype string) *IndexMap { _ = "STUB: not implemented"; return nil }

@@ -97,9 +97,6 @@ type TargetQueryInserter interface {
 }
 
 func standardInsertAutoIncr(exec SqlExecutor, insertSql string, params ...interface{}) (int64, error) {
-	res, err := exec.Exec(insertSql, params...)
-	if err != nil {
-		return 0, err
-	}
-	return res.LastInsertId()
+	_ = "STUB: not implemented"
+	return 0, nil
 }

@@ -40,37 +40,21 @@ type ColumnMap struct {
 // Rename allows you to specify the column name in the table
 //
 // Example:  table.ColMap("Updated").Rename("date_updated")
-//
-func (c *ColumnMap) Rename(colname string) *ColumnMap {
-	c.ColumnName = colname
-	return c
-}
+func (c *ColumnMap) Rename(colname string) *ColumnMap { _ = "STUB: not implemented"; return nil }
 
 // SetTransient allows you to mark the column as transient. If true
 // this column will be skipped when SQL statements are generated
-func (c *ColumnMap) SetTransient(b bool) *ColumnMap {
-	c.Transient = b
-	return c
-}
+func (c *ColumnMap) SetTransient(b bool) *ColumnMap { _ = "STUB: not implemented"; return nil }
 
 // SetUnique adds "unique" to the create table statements for this
 // column, if b is true.
-func (c *ColumnMap) SetUnique(b bool) *ColumnMap {
-	c.Unique = b
-	return c
-}
+func (c *ColumnMap) SetUnique(b bool) *ColumnMap { _ = "STUB: not implemented"; return nil }
 
 // SetNotNull adds "not null" to the create table statements for this
 // column, if nn is true.
-func (c *ColumnMap) SetNotNull(nn bool) *ColumnMap {
-	c.isNotNull = nn
-	return c
-}
+func (c *ColumnMap) SetNotNull(nn bool) *ColumnMap { _ = "STUB: not implemented"; return nil }
 
 // SetMaxSize specifies the max length of values of this column. This is
 // passed to the dialect.ToSqlType() function, which can use the value
 // to alter the generated type for "create table" statements
-func (c *ColumnMap) SetMaxSize(size int) *ColumnMap {
-	c.MaxSize = size
-	return c
-}
+func (c *ColumnMap) SetMaxSize(size int) *ColumnMap { _ = "STUB: not implemented"; return nil }

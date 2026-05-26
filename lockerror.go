@@ -5,7 +5,6 @@
 package gorp
 
 import (
-	"fmt"
 	"reflect"
 )
 
@@ -31,26 +30,11 @@ type OptimisticLockError struct {
 }
 
 // Error returns a description of the cause of the lock error
-func (e OptimisticLockError) Error() string {
-	if e.RowExists {
-		return fmt.Sprintf("gorp: OptimisticLockError table=%s keys=%v out of date version=%d", e.TableName, e.Keys, e.LocalVersion)
-	}
-
-	return fmt.Sprintf("gorp: OptimisticLockError no row found for table=%s keys=%v", e.TableName, e.Keys)
-}
+func (e OptimisticLockError) Error() string { _ = "STUB: not implemented"; return "" }
 
 func lockError(m *DbMap, exec SqlExecutor, tableName string,
 	existingVer int64, elem reflect.Value,
 	keys ...interface{}) (int64, error) {
-
-	existing, err := get(m, exec, elem.Interface(), keys...)
-	if err != nil {
-		return -1, err
-	}
-
-	ole := OptimisticLockError{tableName, keys, true, existingVer}
-	if existing == nil {
-		ole.RowExists = false
-	}
-	return -1, ole
+	_ = "STUB: not implemented"
+	return 0, nil
 }
